@@ -85,6 +85,24 @@ Save the output to a file:
 
 ---
 
+## Example
+
+### Input
+
+```text
+Visit https://example.com and http://test.com.
+Also check https://example.com for more information.
+```
+
+### Output
+
+```text
+http://test.com
+https://example.com
+```
+
+---
+
 ## Running Tests
 
 Run the unit tests using pytest:
