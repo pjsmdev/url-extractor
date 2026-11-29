@@ -10,8 +10,8 @@ A Python CLI tool that extracts URLs from clipboard text or files using regular 
 ## Features
 
 - Extracts HTTP and HTTPS URLs using regular expressions
-- Ignores malformed or incomplete URLs
-- Removes duplicate URLs
+- Extracts URLs that match the expected regular expression pattern
+- Removes duplicate URLs using case-insensitive comparison
 - Sorts results alphabetically — HTTP first, HTTPS second
 - Supports multi-part TLDs such as `.co.uk`
 - Supports clipboard and file input
@@ -97,7 +97,12 @@ Also check https://example.com for more information.
 ### Output
 
 ```text
+HTTP
+------------------------------
 http://test.com
+
+HTTPS
+------------------------------
 https://example.com
 ```
 
@@ -111,6 +116,8 @@ Run the unit tests using pytest:
 pytest
 ```
 
+The project includes 17 tests covering URL extraction, duplicate removal, sorting, and output formatting.
+
 ---
 
 ## How It Works
@@ -118,19 +125,21 @@ pytest
 The script uses a regular expression to extract URLs that:
 
 - Start with `http://` or `https://`
+- May include the `www.` prefix
 - Contain a domain name consisting of letters, numbers, and hyphens
 - Support multi-part TLDs such as `.co.uk`
-- Follow the expected URL structure
+- May include a path
 
-Extracted URLs are deduplicated and sorted alphabetically, with HTTP URLs listed first, followed by HTTPS URLs.
+Extracted URLs are deduplicated using case-insensitive comparison and sorted alphabetically, with HTTP URLs listed first, followed by HTTPS URLs.
 
 ---
 
 ## Limitations
 
-- URL extraction relies on regular expressions and does not provide comprehensive URL validation.
-- URLs are not checked for reachability or availability.
+- URL extraction relies on regular expressions and does not perform comprehensive URL validation.
+- Extracted URLs are not checked for reachability or availability.
 - Only HTTP and HTTPS URLs are supported.
+- The regular expression supports a limited domain and TLD structure.
 
 ---
 
