@@ -1,6 +1,6 @@
 # URL Extractor
 
-A Python CLI tool that extracts and validates URLs from clipboard text or a file using regex.
+A Python CLI tool that extracts and validates URLs from clipboard text or files using regular expressions.
 
 ![Python](https://img.shields.io/badge/python-3.x-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
@@ -22,22 +22,36 @@ A Python CLI tool that extracts and validates URLs from clipboard text or a file
 ## Requirements
 
 - Python 3.x
-- [pyperclip](https://pypi.org/project/pyperclip/)
+- [pyperclip](https://pypi.org/project/pyperclip/) (for clipboard functionality)
 - [pytest](https://pypi.org/project/pytest/) (for running tests)
-
-Install dependencies:
-
-```bash
-pip install pyperclip pytest
-```
 
 ---
 
 ## Installation
 
+Clone the repository and navigate to the project directory:
+
 ```bash
-git clone https://github.com/nomore451/url-extractor.git
-cd url-director
+git clone https://github.com/pjsmdev/url-extractor.git
+cd url-extractor
+```
+
+Create and activate a virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install the dependencies:
+
+```bash
+pip install pyperclip pytest
+```
+
+Make the script executable:
+
+```bash
 chmod +x url_extractor.py
 ```
 
@@ -45,23 +59,38 @@ chmod +x url_extractor.py
 
 ## Usage
 
-### Clipboard mode
+### Clipboard Mode
+
 Copy text containing URLs to your clipboard, then run:
 
 ```bash
 ./url_extractor.py
 ```
 
-Results are copied back to your clipboard, ready to paste.
+The extracted URLs are copied back to your clipboard, ready to paste.
 
-### File mode
+### File Mode
+
+Extract URLs from a text file:
 
 ```bash
-# Print results to terminal
 ./url_extractor.py urls.txt
+```
 
-# Save results to a file
+Save the output to a file:
+
+```bash
 ./url_extractor.py urls.txt > output.txt
+```
+
+---
+
+## Running Tests
+
+Run the unit tests using pytest:
+
+```bash
+pytest
 ```
 
 ---
@@ -71,14 +100,16 @@ Results are copied back to your clipboard, ready to paste.
 The script uses a regular expression to match URLs that:
 
 - Start with `http://` or `https://`
-- Contain a valid domain name (letters, numbers, hyphens)
+- Contain a domain name consisting of letters, numbers, and hyphens
 - Support multi-part TLDs such as `.co.uk`
-- Follow standard URL structure
+- Follow the expected URL structure
 
-Invalid, incomplete, or malformed URLs are ignored. Results are grouped and sorted alphabetically — all HTTP URLs first, followed by all HTTPS URLs.
+Invalid, incomplete, or malformed URLs are ignored.
+
+Extracted URLs are deduplicated and sorted alphabetically, with HTTP URLs listed first, followed by HTTPS URLs.
 
 ---
 
 ## License
 
-MIT
+This project is licensed under the MIT License.
