@@ -1,6 +1,6 @@
 # URL Extractor
 
-A Python CLI tool that extracts and validates URLs from clipboard text or files using regular expressions.
+A Python CLI tool that extracts URLs from clipboard text or files using regular expressions.
 
 ![Python](https://img.shields.io/badge/python-3.x-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
@@ -9,21 +9,21 @@ A Python CLI tool that extracts and validates URLs from clipboard text or files 
 
 ## Features
 
-- Extracts valid `http://` and `https://` URLs using regex
+- Extracts HTTP and HTTPS URLs using regular expressions
 - Ignores malformed or incomplete URLs
 - Removes duplicate URLs
 - Sorts results alphabetically — HTTP first, HTTPS second
-- Supports `.co.uk` and similar multi-part TLDs
-- Two input modes: clipboard and file
-- Clipboard mode returns results to clipboard for immediate pasting
+- Supports multi-part TLDs such as `.co.uk`
+- Supports clipboard and file input
+- Clipboard mode copies extracted URLs back to the clipboard for immediate pasting
 
 ---
 
 ## Requirements
 
 - Python 3.x
-- [pyperclip](https://pypi.org/project/pyperclip/) (for clipboard functionality)
-- [pytest](https://pypi.org/project/pytest/) (for running tests)
+- [pyperclip](https://pypi.org/project/pyperclip/) — clipboard functionality
+- [pytest](https://pypi.org/project/pytest/) — running tests
 
 ---
 
@@ -43,7 +43,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Install the dependencies:
+Install dependencies:
 
 ```bash
 pip install pyperclip pytest
@@ -61,23 +61,23 @@ chmod +x url_extractor.py
 
 ### Clipboard Mode
 
-Copy text containing URLs to your clipboard, then run:
+Copy text containing URLs to your clipboard and run:
 
 ```bash
 ./url_extractor.py
 ```
 
-The extracted URLs are copied back to your clipboard, ready to paste.
+Extracted URLs are copied back to the clipboard, ready to paste.
 
 ### File Mode
 
-Extract URLs from a text file:
+Extract URLs from a text file and print the results to the terminal:
 
 ```bash
 ./url_extractor.py urls.txt
 ```
 
-Save the output to a file:
+Save the extracted URLs to a file:
 
 ```bash
 ./url_extractor.py urls.txt > output.txt
@@ -115,16 +115,22 @@ pytest
 
 ## How It Works
 
-The script uses a regular expression to match URLs that:
+The script uses a regular expression to extract URLs that:
 
 - Start with `http://` or `https://`
 - Contain a domain name consisting of letters, numbers, and hyphens
 - Support multi-part TLDs such as `.co.uk`
 - Follow the expected URL structure
 
-Invalid, incomplete, or malformed URLs are ignored.
-
 Extracted URLs are deduplicated and sorted alphabetically, with HTTP URLs listed first, followed by HTTPS URLs.
+
+---
+
+## Limitations
+
+- URL extraction relies on regular expressions and does not provide comprehensive URL validation.
+- URLs are not checked for reachability or availability.
+- Only HTTP and HTTPS URLs are supported.
 
 ---
 
